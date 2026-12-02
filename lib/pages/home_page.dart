@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'register_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key, this.onCreateAccount, this.onLogin});
@@ -8,9 +9,14 @@ class HomePage extends StatelessWidget {
   final VoidCallback? onCreateAccount;
   final VoidCallback? onLogin;
 
+  void _openRegister(BuildContext context) {
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const RegisterPage()));
+  }
+
   void _showPlaceholder(BuildContext context, String pageName) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$pageName will be connected in Step 4.')),
+      SnackBar(content: Text('$pageName will be connected in Step 4B.')),
     );
   }
 
@@ -60,9 +66,7 @@ class HomePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 40),
                   ElevatedButton.icon(
-                    onPressed:
-                        onCreateAccount ??
-                        () => _showPlaceholder(context, 'New Account Page'),
+                    onPressed: onCreateAccount ?? () => _openRegister(context),
                     icon: const Icon(Icons.person_add_outlined),
                     label: const Text('New User Account'),
                   ),
