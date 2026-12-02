@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'login_page.dart';
 import '../theme/app_theme.dart';
 import 'register_page.dart';
 
@@ -14,10 +15,9 @@ class HomePage extends StatelessWidget {
         .push(MaterialPageRoute(builder: (_) => const RegisterPage()));
   }
 
-  void _showPlaceholder(BuildContext context, String pageName) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$pageName will be connected in Step 4B.')),
-    );
+  void _openLogin(BuildContext context) {
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const LoginPage()));
   }
 
   @override
@@ -72,9 +72,7 @@ class HomePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
                   OutlinedButton.icon(
-                    onPressed:
-                        onLogin ??
-                        () => _showPlaceholder(context, 'Login Page'),
+                    onPressed: onLogin ?? () => _openLogin(context),
                     icon: const Icon(Icons.login_rounded),
                     label: const Text('Login'),
                   ),

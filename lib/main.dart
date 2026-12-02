@@ -2,7 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
 import 'firebase_options.dart';
-import 'pages/home_page.dart';
+import 'pages/auth_gate.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
@@ -22,7 +22,7 @@ class UniServeApp extends StatelessWidget {
       title: 'UniServe UNIMAS',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: home ?? const HomePage(),
+      home: home ?? const AuthGate(),
     );
   }
 }
